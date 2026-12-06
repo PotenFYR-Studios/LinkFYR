@@ -4,14 +4,14 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-PotenFYR--Studios-181717?style=for-the-badge&logo=github&logoColor=white&labelColor=1c1e26)](https://github.com/PotenFYR-Studios/LinkFYR)
 [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=1c1e26)](https://discord.com/invite/zUaN2FPBec)
-[![Docs](https://img.shields.io/badge/https://docs.potenfyr.in/repo/linkfyr?style=for-the-badge&logo=readthedocs&logoColor=white&labelColor=1c1e26)](https://docs.potenfyr.in/repo/linkfyr)
+[![Docs](https://img.shields.io/badge/Docs-docs.potenfyr.in-8b5cf6?style=for-the-badge&logo=readthedocs&logoColor=white&labelColor=1c1e26)](https://docs.potenfyr.in/repo/linkfyr)
 [![Releases](https://img.shields.io/github/v/release/PotenFYR-Studios/LinkFYR?style=for-the-badge&logo=github&logoColor=white&labelColor=1c1e26&color=6b97ff)](https://github.com/PotenFYR-Studios/LinkFYR/releases)
 [![View](https://komarev.com/ghpvc/?username=PotenFYR-Studios-LinkFYR&color=3ddc97&style=for-the-badge&label=VIEW&labelColor=1c1e26)](https://github.com/PotenFYR-Studios/LinkFYR)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/PotenFYR-Studios/LinkFYR/ci.yml?branch=main&style=flat-square&logo=githubactions&label=CI&color=2ea043&labelColor=1c1e26)](https://github.com/PotenFYR-Studios/LinkFYR/actions/workflows/ci.yml)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20x64%2Farm64%2Funiversal-9b8cff?style=flat-square&labelColor=1c1e26)](#platforms)
 [![Tools](https://img.shields.io/badge/registry-105%20live%20tools%20%2F%20107%20named-6b97ff?style=flat-square&labelColor=1c1e26)](#optimization-toolkit)
-[![license](https://img.shields.io/badge/license-Apache--2.0%20%2B%20Commons%20Clause-6b97ff.svg?style=flat-square&labelColor=1c1e26)](LICENSE)
+[![license](https://img.shields.io/badge/License-Apache--2.0%20%2B%20Commons%20Clause-6b97ff.svg?style=flat-square&labelColor=1c1e26)](LICENSE)
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=6B97FF&center=true&vCenter=true&width=800&lines=95+real+network+tools+in+one+registry;Reduce+ping%2C+jitter+and+bufferbloat+with+measurements;Tiered+bridging+where+Windows+removed+it;Background+service+%2B+tray%2C+exam-safe;Free+and+open%2C+local-only+by+default)](https://github.com/PotenFYR-Studios/LinkFYR)
 
@@ -168,18 +168,40 @@ Local-only by default. Measurements never leave the device unless you explicitly
 
 PRs welcome - see [CONTRIBUTING.md](CONTRIBUTING.md). The verification gate runs entirely in Docker, so contributors never need a host toolchain. Security reports follow [SECURITY.md](SECURITY.md).
 
-## License
+## 📜 License
 
-Apache-2.0 with the Commons Clause condition - free to use, fork and build on, including commercially; you may not sell the software itself as a paid product. See [LICENSE](LICENSE).
+**LinkFYR** is licensed under the **Apache License 2.0** with the **Commons Clause** condition, kept as two files:
+
+| File | What it holds |
+|:---|:---|
+| [`LICENSE`](LICENSE) | The Apache License 2.0, full and unmodified text |
+| [`COMMONS-CLAUSE`](COMMONS-CLAUSE) | The Commons Clause v1.0 condition that applies on top of it |
+
+- ✅ **Free** to use, study, fork, modify, self-host and redistribute, including commercially and inside larger products or services you build around it.
+- ❌ **Not allowed:** selling LinkFYR itself, or a product or service whose value derives entirely or substantially from it (paid hosting of LinkFYR alone included).
+- ❌ Using PotenFYR names, logos or trademarks to imply endorsement (Apache-2.0 §6).
+- 📎 Third-party notices live in [`NOTICE.md`](NOTICE.md).
+
+The two files are the authoritative legal text; this section is a plain-English summary.
 
 ## Contribution Graph
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PotenFYR-Studios/LinkFYR/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PotenFYR-Studios/LinkFYR/output/github-snake.svg" />
-  <img alt="LinkFYR contribution graph" src="https://raw.githubusercontent.com/PotenFYR-Studios/LinkFYR/output/github-snake.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PotenFYR-Studios/.github/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PotenFYR-Studios/.github/output/github-snake.svg" />
+  <img alt="LinkFYR contribution graph" src="https://raw.githubusercontent.com/PotenFYR-Studios/.github/output/github-snake.svg" width="100%" />
 </picture>
 
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=PotenFYR-Studios/LinkFYR&type=Date)](https://star-history.com/#PotenFYR-Studios/LinkFYR&Date)
+
+---
+
+<!-- markdownlint-disable -->
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:f97316,50:ec4899,100:8b5cf6&height=120&section=footer&text=Made%20with%20%E2%9D%A4%EF%B8%8F%20by%20PotenFYR%20Studios&fontSize=22&fontColor=ffffff&animation=twinkling" width="100%" alt="footer"/>
+
+</div>
+<!-- markdownlint-enable -->
