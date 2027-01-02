@@ -1,0 +1,371 @@
+{
+  "$schema": "https://docs.potenfyr.in/docs.schema.json",
+  "category": "Security & APIs",
+  "pages": [
+    {
+      "slug": "overview",
+      "title": "LinkFYR",
+      "summary": "Per-application network control and interface telemetry.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Architecture"
+        },
+        {
+          "type": "architecture",
+          "stages": [
+            "Desktop or phone",
+            "LinkFYR service",
+            "Application network rules"
+          ]
+        },
+        {
+          "type": "source",
+          "path": "apps/mobile/src/MobileGate.tsx",
+          "text": "Explore the implementation"
+        },
+        {
+          "type": "heading",
+          "text": "Configuration"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Setting",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "config.json",
+              "Stores the active configuration."
+            ],
+            [
+              "degraded",
+              "Indicates recovery after a configuration load problem."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The configuration store resolves this path inside the selected data directory."
+        },
+        {
+          "type": "code",
+          "language": "rust",
+          "text": "path: dir.join(\"config.json\"),"
+        },
+        {
+          "type": "source",
+          "path": "crates/linkfyr-core/src/config.rs",
+          "text": "Configuration reference"
+        },
+        {
+          "type": "heading",
+          "text": "Verification"
+        },
+        {
+          "type": "details",
+          "title": "How do I check the result?",
+          "text": "Start the desktop service before connecting the phone. If recovery is reported, inspect the backup before saving more changes."
+        },
+        {
+          "type": "heading",
+          "text": "Workflows"
+        },
+        {
+          "type": "source",
+          "path": ".github/workflows/ci.yml",
+          "text": "ci"
+        },
+        {
+          "type": "source",
+          "path": ".github/workflows/release.yml",
+          "text": "release"
+        }
+      ]
+    },
+    {
+      "slug": "operator-guide",
+      "title": "Compare simulated and live network status",
+      "summary": "Follow a first run, verify the result and diagnose a common failure in LinkFYR.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Before you start"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the Rust workspace to start the CLI in simulated mode. This allows interface and traffic views to be checked without relying on live measurements."
+        },
+        {
+          "type": "heading",
+          "text": "First run"
+        },
+        {
+          "type": "paragraph",
+          "text": "Run the normal status command on the same machine. Compare the reported interfaces with the operating system before making changes to an application rule."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "text": "cargo run -p linkfyr-cli -- --simulated status\ncargo run -p linkfyr-cli -- status"
+        },
+        {
+          "type": "heading",
+          "text": "Check the result"
+        },
+        {
+          "type": "paragraph",
+          "text": "For the desktop UI install the pinned pnpm dependencies and run pnpm build. The phone app connects to the desktop service. Confirm the desktop is reachable before pairing."
+        },
+        {
+          "type": "details",
+          "title": "Preferences appear to have reset",
+          "text": "The store checks the live file and valid backups before falling back to defaults. Preserve the directory and inspect the recovery message. A missing initial file is normal on first launch."
+        },
+        {
+          "type": "source",
+          "path": "crates/linkfyr-core/src/config.rs",
+          "text": "Configuration reference"
+        }
+      ]
+    },
+    {
+      "slug": "system-design",
+      "title": "Architecture and settings",
+      "summary": "Trace LinkFYR through its implementation and identify the settings that change the result.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "How the parts fit together"
+        },
+        {
+          "type": "architecture",
+          "stages": [
+            "Interface sample",
+            "AppEngine snapshot",
+            "Rule evaluation",
+            "Desktop or mobile view"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "AppEngine ingests snapshots and notifies subscribers. Rules are evaluated against the current snapshot. A displayed decision and a measured traffic change answer different questions. Compare measurements on the selected interface and check connection state before interpreting a rule."
+        },
+        {
+          "type": "heading",
+          "text": "Settings and behavior"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Control",
+            "What to check"
+          ],
+          "rows": [
+            [
+              "config.json",
+              "Active configuration inside the application's config directory."
+            ],
+            [
+              "degraded",
+              "Indicates a recovery condition. Investigate it before saving new preferences."
+            ],
+            [
+              "Simulated mode",
+              "Use predictable sample data to compare views without live adapters."
+            ],
+            [
+              "Live mode",
+              "Compare interface names and totals with the current host."
+            ],
+            [
+              "Mobile connection",
+              "Use the desktop service as the source of network state."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Implementation map"
+        },
+        {
+          "type": "source",
+          "text": "Snapshot ingestion and rule decisions",
+          "path": "crates/linkfyr-core/src/engine.rs"
+        },
+        {
+          "type": "source",
+          "text": "Configuration and recovery",
+          "path": "crates/linkfyr-core/src/config.rs"
+        },
+        {
+          "type": "source",
+          "text": "Background service",
+          "path": "crates/linkfyr-daemon/src/main.rs"
+        },
+        {
+          "type": "source",
+          "text": "Remote connection screen",
+          "path": "apps/mobile/src/MobileGate.tsx"
+        }
+      ]
+    },
+    {
+      "slug": "delivery-guide",
+      "title": "Tests and delivery",
+      "summary": "Run local checks and understand how changes to LinkFYR reach users.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Local checks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Run from the repository root in a clean checkout with the project toolchain installed."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "text": "pnpm install\npnpm typecheck\npnpm test\npnpm build"
+        },
+        {
+          "type": "paragraph",
+          "text": "Run the desktop checks and review the Rust CI job separately. Compare a simulated multi-interface snapshot with an empty or disconnected one."
+        },
+        {
+          "type": "source",
+          "text": "Inspect the check or its implementation",
+          "path": "apps/desktop/src/__tests__/ContributionBars.test.tsx"
+        },
+        {
+          "type": "heading",
+          "text": "Automation triggers"
+        },
+        {
+          "type": "paragraph",
+          "text": "Normal branch CI tests the Rust workspace and desktop frontend. Version tags or a manual release channel start the release build. Check the target platform and checksum before distributing a bundle."
+        },
+        {
+          "type": "source",
+          "text": "ci",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "type": "paragraph",
+          "text": "Triggered by push (branches main) · pull request."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Job",
+            "Requires",
+            "Selected steps or reusable workflow"
+          ],
+          "rows": [
+            [
+              "rust",
+              "No prerequisite job",
+              "tests / install cargo-deny / deny (advisories + licenses)"
+            ],
+            [
+              "frontend",
+              "No prerequisite job",
+              "lint / unit tests / build"
+            ],
+            [
+              "desktop-build",
+              "No prerequisite job",
+              "Linux system deps (webkit2gtk) / frontend build (required by tauri context) / compile check"
+            ]
+          ]
+        },
+        {
+          "type": "source",
+          "text": "release",
+          "path": ".github/workflows/release.yml"
+        },
+        {
+          "type": "paragraph",
+          "text": "Triggered by push (tags v*) · workflow dispatch."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Job",
+            "Requires",
+            "Selected steps or reusable workflow"
+          ],
+          "rows": [
+            [
+              "build",
+              "No prerequisite job",
+              "build CLI + headless binaries / build Tauri bundles / stage CLI artifacts"
+            ],
+            [
+              "release",
+              "build",
+              "extract changelog section for this version / release notes / publish (create, or update builds + merge changelog)"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Inspect a run"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open Actions and match the branch and commit to the change you are checking.",
+            "Inspect the first failed job and its prerequisites. A skipped job may have a branch filter or a failed dependency.",
+            "For published artifacts, compare the revision and filename with the release or deployment record before distributing it."
+          ]
+        },
+        {
+          "type": "link",
+          "text": "View workflow runs",
+          "href": "https://github.com/PotenFYR-Studios/LinkFYR/actions"
+        },
+        {
+          "type": "link",
+          "text": "Browse release history",
+          "href": "https://github.com/PotenFYR-Studios/LinkFYR/releases"
+        }
+      ]
+    },
+    {
+      "slug": "walkthrough",
+      "title": "LinkFYR walkthrough",
+      "summary": "Compare total network activity with the per-interface breakdown. The desktop UI uses simulated engine data.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Overview"
+        },
+        {
+          "type": "paragraph",
+          "text": "The overview combines download and upload rates from the simulated desktop engine and shows the traffic history."
+        },
+        {
+          "type": "image",
+          "src": "assets/preview.png",
+          "alt": "LinkFYR · Overview"
+        },
+        {
+          "type": "heading",
+          "text": "Interfaces"
+        },
+        {
+          "type": "paragraph",
+          "text": "Open Interfaces to compare Ethernet and Wi-Fi activity, link speed and error counts individually."
+        },
+        {
+          "type": "image",
+          "src": "assets/detail.png",
+          "alt": "LinkFYR · Interfaces"
+        }
+      ]
+    }
+  ],
+  "logo": "assets/logo.png"
+}

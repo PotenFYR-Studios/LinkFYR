@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.potenfyr.in/github.schema.json",
+  "category": "Security & APIs",
+  "summary": "Per-application network control and interface telemetry."
+}

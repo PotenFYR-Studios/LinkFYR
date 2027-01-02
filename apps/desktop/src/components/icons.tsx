@@ -107,8 +107,5 @@ export const IconLink = (p: IconProps) => (
 
 /** Brand mark: two interlocking links. Used in the rail footer. */
 export const LogoMark = ({ size = 20 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
-    <rect x="1.5" y="8.5" width="12.5" height="7" rx="3.5" stroke="var(--color-accent)" strokeWidth="2" />
-    <rect x="10" y="8.5" width="12.5" height="7" rx="3.5" stroke="var(--color-accent-soft)" strokeWidth="2" />
-  </svg>
+  <img src="/favicon.png" alt="" width={size} height={size} />
 );

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo.png" width="88" height="88" alt="LinkFYR logo"></p>
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6b97ff,50:9b8cff,100:3ddc97&height=220&section=header&text=LinkFYR&fontSize=52&fontColor=ffffff&fontAlignY=34&desc=Monitor%20%C2%B7%20Optimize%20%C2%B7%20Bridge%20%C2%B7%20Control%20%E2%80%94%20every%20connection%2C%20one%20command%20center&descSize=18&descAlignY=55&animation=twinkling" width="100%" alt="LinkFYR banner"/>
@@ -22,6 +24,16 @@
 </div>
 
 ---
+
+<!-- walkthrough -->
+## Visual walkthrough
+
+Compare total network activity with the per-interface breakdown. The desktop UI uses simulated engine data.
+
+[![Overview followed by interfaces](docs/assets/walkthrough.gif)](https://docs.potenfyr.in/repo/linkfyr/)
+
+[1. Overview](docs/assets/preview.png) · [2. Interfaces](docs/assets/detail.png) · [Open documentation](https://docs.potenfyr.in/repo/linkfyr/)
+<!-- /walkthrough -->
 
 ## Why LinkFYR
 

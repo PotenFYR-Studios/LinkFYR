@@ -77,7 +77,7 @@ export function MobileGate() {
   return (
     <div className="flex h-full items-center justify-center p-6">
       <div className="lf-card w-full max-w-sm p-6">
-        <h1 className="text-base font-semibold tracking-tight">LinkFYR</h1>
+        <h1 className="text-base font-semibold tracking-tight"><img alt="" src="/favicon.png" className="mr-2 inline size-7" />LinkFYR</h1>
         <p className="mt-1 text-xs leading-relaxed text-ink-muted">
           The phone is a remote client. Start linkfyrd on your PC
           (<span className="num">LINKFYR_WEB=0.0.0.0:58009 linkfyrd</span>),
